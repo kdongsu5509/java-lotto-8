@@ -10,6 +10,8 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 class ConverterTest {
 
+    private final Converter converter = new Converter();
+
     @ParameterizedTest
     @CsvSource(value = {
             "1000, 1000",
@@ -20,7 +22,6 @@ class ConverterTest {
             "0, 0"
     })
     void convert_success(String input, int expected) {
-        Converter converter = new Converter();
         int converted = converter.convertToInteger(input);
         Assertions.assertEquals(expected, converted);
     }
@@ -32,7 +33,6 @@ class ConverterTest {
             "1two3four"
     })
     void convert_fail(String input) {
-        Converter converter = new Converter();
         assertThatThrownBy(() -> converter.convertToInteger(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.INPUT_ERROR.toString());
