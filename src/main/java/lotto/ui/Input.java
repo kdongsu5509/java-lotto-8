@@ -1,12 +1,15 @@
 package lotto.ui;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.ArrayList;
+import java.util.List;
 import lotto.util.Converter;
 import lotto.util.Validator;
 
 public class Input {
 
     private static final String BUYING_AMOUNT_INPUT_DESCRIPTION = "구입금액을 입력해 주세요.";
+    private static final String WINNING_NUMBER_INPUT_DESCRIPTION = "당첨 번호를 입력해 주세요.";
 
     private final Converter converter;
     private final Validator validator;
@@ -26,8 +29,29 @@ public class Input {
             throw new IllegalArgumentException();
         }
 
-        Integer buyingAmount = converter.convertToInteger(userInput);
+        int buyingAmount = converter.convertToInteger(userInput);
 
-        return validator.validateBuyingAmount(buyingAmount);
+        validator.validateBuyingAmount(buyingAmount);
+
+        return buyingAmount;
+    }
+
+    public List<Integer> inputWinningNumber() {
+        List<Integer> winningNumber = new ArrayList<>();
+
+        System.out.println(WINNING_NUMBER_INPUT_DESCRIPTION);
+        String userInput = Console.readLine().trim();
+
+        if (userInput.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+
+        String[] split = userInput.split(",");
+        for (String s : split) {
+            winningNumber.add(converter.convertToInteger(s));
+        }
+
+        validator.validateWinningNumber(winningNumber);
+        return winningNumber;
     }
 }

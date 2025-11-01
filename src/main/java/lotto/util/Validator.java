@@ -1,24 +1,47 @@
 package lotto.util;
 
+import java.util.List;
+
 public class Validator {
 
-    public int validateBuyingAmount(int buyingAmount) {
+    private static final int MAXIMUM_BUYING_AMOUNT = 100000;
+    private static final int PRICE_PER_LOTTO = 1000;
+    private static final int MIN_LOTTO_NUMBER = 1;
+    private static final int MAX_LOTTO_NUMBER = 45;
+
+    public void validateBuyingAmount(int buyingAmount) {
 
         //3. 음수와 0은 허락하지 않음.
-        if (buyingAmount <= 0) {
-            throw new IllegalArgumentException();
-        }
+        checkIsPositive(buyingAmount);
 
         //4. 10만원 초과는 허락하지 않음
-        if (buyingAmount > 100000) {
+        if (buyingAmount > MAXIMUM_BUYING_AMOUNT) {
             throw new IllegalArgumentException();
         }
 
         // 5. 1000원으로 나누어 떨어지지 않으면 안된다.
-        if ((buyingAmount % 1000) != 0) {
+        if ((buyingAmount % PRICE_PER_LOTTO) != 0) {
             throw new IllegalArgumentException();
         }
+    }
 
-        return buyingAmount;
+    public void validateWinningNumber(List<Integer> winningNumber) {
+        for (int i : winningNumber) {
+            checkIsPositive(i);
+
+            validateLottoNumberRange(i);
+        }
+    }
+
+    private void validateLottoNumberRange(int number) {
+        if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private void checkIsPositive(int buyingAmount) {
+        if (buyingAmount <= 0) {
+            throw new IllegalArgumentException();
+        }
     }
 }
