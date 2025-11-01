@@ -3,6 +3,7 @@ package lotto.util;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lotto.exception.ErrorMessage;
 
 public class Validator {
 
@@ -34,31 +35,31 @@ public class Validator {
 
     private void checkIsPositive(int buyingAmount) {
         if (buyingAmount <= 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorMessage.NOT_POSITIVE_NUMBER.toString());
         }
     }
 
     private void checkIsSmallerThanMaximumBuyingAmount(int buyingAmount) {
         if (buyingAmount > MAXIMUM_BUYING_AMOUNT) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorMessage.MAXIMUM_MAXIMUM_BUYING_AMOUNT_ERROR.toString());
         }
     }
 
     private void checkIsDivisibleByPricePerLotto(int buyingAmount) {
         if ((buyingAmount % PRICE_PER_LOTTO) != 0) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorMessage.NOT_MULTIPLE_OF_PRICE_PER_LOTTO.toString());
         }
     }
 
     private void checkWinningNumberSize(List<Integer> winningNumber) {
         if (winningNumber.size() != LOTTO_SIZE) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_SIZE_ERROR.toString());
         }
     }
 
     private void validateLottoNumberRange(int number) {
         if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorMessage.LOTTO_NUMBER_RANGE_ERROR.toString());
         }
     }
 
@@ -66,7 +67,7 @@ public class Validator {
         Set<Integer> winningNumberSet = new HashSet<>(winningNumber);
 
         if (winningNumberSet.contains(bonusNumber)) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(ErrorMessage.BONUS_NUMBER_UNIQUENESS_ERROR.toString());
         }
     }
 }
