@@ -13,30 +13,46 @@ public class Validator {
     private static final int LOTTO_SIZE = 6;
 
     public void validateBuyingAmount(int buyingAmount) {
-
-        //3. 음수와 0은 허락하지 않음.
         checkIsPositive(buyingAmount);
+        checkIsSmallerThanMaximumBuyingAmount(buyingAmount);
+        checkIsDivisibleByPricePerLotto(buyingAmount);
+    }
 
-        //4. 10만원 초과는 허락하지 않음
+    public void validateWinningNumber(List<Integer> winningNumber) {
+        checkWinningNumberSize(winningNumber);
+
+        for (int i : winningNumber) {
+            checkIsPositive(i);
+            validateLottoNumberRange(i);
+        }
+    }
+
+    public void validateBonusNumber(int bonusNumber, List<Integer> winningNumber) {
+        checkIsPositive(bonusNumber);
+        checkUniquenessOfBonusNumber(bonusNumber, winningNumber);
+    }
+
+    private void checkIsPositive(int buyingAmount) {
+        if (buyingAmount <= 0) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    private void checkIsSmallerThanMaximumBuyingAmount(int buyingAmount) {
         if (buyingAmount > MAXIMUM_BUYING_AMOUNT) {
             throw new IllegalArgumentException();
         }
+    }
 
-        // 5. 1000원으로 나누어 떨어지지 않으면 안된다.
+    private void checkIsDivisibleByPricePerLotto(int buyingAmount) {
         if ((buyingAmount % PRICE_PER_LOTTO) != 0) {
             throw new IllegalArgumentException();
         }
     }
 
-    public void validateWinningNumber(List<Integer> winningNumber) {
-
+    private void checkWinningNumberSize(List<Integer> winningNumber) {
         if (winningNumber.size() != LOTTO_SIZE) {
             throw new IllegalArgumentException();
-        }
-
-        for (int i : winningNumber) {
-            checkIsPositive(i);
-            validateLottoNumberRange(i);
         }
     }
 
@@ -46,18 +62,7 @@ public class Validator {
         }
     }
 
-    private void checkIsPositive(int buyingAmount) {
-        if (buyingAmount <= 0) {
-            throw new IllegalArgumentException();
-        }
-    }
-
-    public void validateBonusNumber(int bonusNumber, List<Integer> winningNumber) {
-        checkIsPositive(bonusNumber);
-        ensureUniquenessOfBonusNumber(bonusNumber, winningNumber);
-    }
-
-    private static void ensureUniquenessOfBonusNumber(int bonusNumber, List<Integer> winningNumber) {
+    private void checkUniquenessOfBonusNumber(int bonusNumber, List<Integer> winningNumber) {
         Set<Integer> winningNumberSet = new HashSet<>(winningNumber);
 
         if (winningNumberSet.contains(bonusNumber)) {
