@@ -10,6 +10,7 @@ public class Validator {
     private static final int PRICE_PER_LOTTO = 1000;
     private static final int MIN_LOTTO_NUMBER = 1;
     private static final int MAX_LOTTO_NUMBER = 45;
+    private static final int LOTTO_SIZE = 6;
 
     public void validateBuyingAmount(int buyingAmount) {
 
@@ -28,9 +29,13 @@ public class Validator {
     }
 
     public void validateWinningNumber(List<Integer> winningNumber) {
+
+        if (winningNumber.size() != LOTTO_SIZE) {
+            throw new IllegalArgumentException();
+        }
+
         for (int i : winningNumber) {
             checkIsPositive(i);
-
             validateLottoNumberRange(i);
         }
     }
