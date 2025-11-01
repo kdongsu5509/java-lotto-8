@@ -1,6 +1,8 @@
 package lotto.util;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 public class Validator {
 
@@ -41,6 +43,19 @@ public class Validator {
 
     private void checkIsPositive(int buyingAmount) {
         if (buyingAmount <= 0) {
+            throw new IllegalArgumentException();
+        }
+    }
+
+    public void validateBonusNumber(int bonusNumber, List<Integer> winningNumber) {
+        checkIsPositive(bonusNumber);
+        ensureUniquenessOfBonusNumber(bonusNumber, winningNumber);
+    }
+
+    private static void ensureUniquenessOfBonusNumber(int bonusNumber, List<Integer> winningNumber) {
+        Set<Integer> winningNumberSet = new HashSet<>(winningNumber);
+
+        if (winningNumberSet.contains(bonusNumber)) {
             throw new IllegalArgumentException();
         }
     }

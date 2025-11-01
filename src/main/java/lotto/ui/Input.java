@@ -10,6 +10,7 @@ public class Input {
 
     private static final String BUYING_AMOUNT_INPUT_DESCRIPTION = "구입금액을 입력해 주세요.";
     private static final String WINNING_NUMBER_INPUT_DESCRIPTION = "당첨 번호를 입력해 주세요.";
+    private static final String BONUS_NUMBER_INPUT_DESCRIPTION = "보너스 번호를 입력해 주세요.";
 
     private final Converter converter;
     private final Validator validator;
@@ -53,5 +54,19 @@ public class Input {
 
         validator.validateWinningNumber(winningNumber);
         return winningNumber;
+    }
+
+    private int inputBonusNumber(List<Integer> winningNumber) {
+        System.out.println(BONUS_NUMBER_INPUT_DESCRIPTION);
+        String userInput = Console.readLine().trim();
+
+        if (userInput.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+
+        int bonusNumber = converter.convertToInteger(userInput);
+
+        validator.validateBonusNumber(bonusNumber, winningNumber);
+        return bonusNumber;
     }
 }
