@@ -7,13 +7,14 @@ import org.junit.jupiter.api.Test;
 
 class LottoAutomaticIssuerTest {
 
+    private final LottoNumberGenerator generator = new LottoNumberGenerator();
     private final int PRICE_PER_LOTTO = 1000;
 
     @Test
     void issue_발급되는_로또개수는_제공된_금액_나누기_1000의_몫이다() {
         //given
         int testMoney = 10000;
-        LottoIssuer issuer = new LottoAutomaticIssuer();
+        LottoIssuer issuer = new LottoAutomaticIssuer(generator);
         int expected = testMoney / PRICE_PER_LOTTO;
 
         //when

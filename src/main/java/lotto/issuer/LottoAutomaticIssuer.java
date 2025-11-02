@@ -5,14 +5,21 @@ import java.util.List;
 import lotto.Lotto;
 
 public class LottoAutomaticIssuer implements LottoIssuer {
+
+    private final LottoNumberGenerator generator;
+
+    public LottoAutomaticIssuer(LottoNumberGenerator generator) {
+        this.generator = generator;
+    }
+
     @Override
     public List<Lotto> issue(int money) {
         List<Lotto> issuedLottos = new ArrayList<>();
         int lottoAmount = money / 1000;
 
         for (int i = 0; i < lottoAmount; i++) {
-            List<Integer> temp = List.of(1, 2, 3, 4, 5, 6);
-            issuedLottos.add(new Lotto(temp));
+            List<Integer> numbers = generator.generateRandomLottoNumbers();
+            issuedLottos.add(new Lotto(numbers));
         }
         return issuedLottos;
     }
