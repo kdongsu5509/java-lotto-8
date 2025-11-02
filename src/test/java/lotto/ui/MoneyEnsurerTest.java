@@ -11,11 +11,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvFileSource;
 import org.junit.jupiter.params.provider.CsvSource;
 
-class BuyingAmountEnsurerTest {
+class MoneyEnsurerTest {
 
     private final Converter converter = new Converter();
     private final Validator validator = new Validator();
-    private final BuyingAmountEnsurer buyingAmountEnsurer = new BuyingAmountEnsurer(converter, validator);
+    private final MoneyEnsurer moneyEnsurer = new MoneyEnsurer(converter, validator);
 
     @ParameterizedTest
     @CsvSource({
@@ -26,17 +26,17 @@ class BuyingAmountEnsurerTest {
             "50000, 50000"
     })
     @DisplayName("정상적인 양 입력은 정상적인 숫자로 변환하여 반환한다.")
-    void BuyingAmountEnsurerTest_executeWithRetry_success(String input, int expected) {
-        Integer output = buyingAmountEnsurer.executeWithRetry(input);
+    void moneyEnsurerTest_executeWithRetry_success(String input, int expected) {
+        Integer output = moneyEnsurer.executeWithRetry(input);
         Assertions.assertEquals(expected, output);
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "/util/validatorTest/validateBuyAmountFail.csv", numLinesToSkip = 1)
-    void BuyingAmountEnsurerTest_doExecute_fail(String input, String errorTitle) {
+    @CsvFileSource(resources = "/util/validatorTest/validateMoneyFail.csv", numLinesToSkip = 1)
+    void moneyEnsurerTest_doExecute_fail(String input, String errorTitle) {
         ErrorMessage errorMessage = ErrorMessage.valueOf(errorTitle);
 
-        assertThatThrownBy(() -> buyingAmountEnsurer.doExecute(input))
+        assertThatThrownBy(() -> moneyEnsurer.doExecute(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(errorMessage.toString());
     }

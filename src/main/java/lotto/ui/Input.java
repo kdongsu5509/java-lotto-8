@@ -9,21 +9,21 @@ public class Input {
     private static final String WINNING_NUMBER_INPUT_DESCRIPTION = "당첨 번호를 입력해 주세요.";
     private static final String BONUS_NUMBER_INPUT_DESCRIPTION = "보너스 번호를 입력해 주세요.";
 
-    private final BuyingAmountEnsurer buyingAmountEnsurer;
+    private final MoneyEnsurer moneyEnsurer;
     private final WinningNumberEnsurer winningNumberEnsurer;
     private final BonusNumberEnsurer bonusNumberEnsurer;
 
-    public Input(BuyingAmountEnsurer buyingAmountEnsurer,
+    public Input(MoneyEnsurer moneyEnsurer,
                  WinningNumberEnsurer winningNumberEnsurer, BonusNumberEnsurer bonusNumberEnsurer) {
-        this.buyingAmountEnsurer = buyingAmountEnsurer;
+        this.moneyEnsurer = moneyEnsurer;
         this.winningNumberEnsurer = winningNumberEnsurer;
         this.bonusNumberEnsurer = bonusNumberEnsurer;
     }
 
-    public Integer inputBuyingAmount() {
+    public Integer inputMoney() {
         System.out.println(BUYING_AMOUNT_INPUT_DESCRIPTION);
         String userInput = Console.readLine().trim();
-        return buyingAmountEnsurer.executeWithRetry(userInput);
+        return moneyEnsurer.executeWithRetry(userInput);
     }
 
     public List<Integer> inputWinningNumber() {

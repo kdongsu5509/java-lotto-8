@@ -19,8 +19,10 @@ public class LottoAutomaticIssuer implements LottoIssuer {
 
         for (int i = 0; i < lottoAmount; i++) {
             List<Integer> numbers = generator.generateRandomLottoNumbers();
+            numbers.sort(Integer::compareTo);
             issuedLottos.add(new Lotto(numbers));
         }
+
         return issuedLottos;
     }
 }

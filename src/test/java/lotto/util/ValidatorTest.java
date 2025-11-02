@@ -17,15 +17,15 @@ class ValidatorTest {
 
     @ParameterizedTest
     @ValueSource(ints = {1000, 10000, 100000, 7000, 50000})
-    void validateBuyingAmount_success(int input) {
+    void validateMoney_success(int input) {
         assertDoesNotThrow(
                 () -> validator.validateBuyingAmount(input)
         );
     }
 
     @ParameterizedTest
-    @CsvFileSource(resources = "/util/validatorTest/validateBuyAmountFail.csv", numLinesToSkip = 1)
-    void validateBuyingAmount_fail(int input, String errorTitle) {
+    @CsvFileSource(resources = "/util/validatorTest/validateMoneyFail.csv", numLinesToSkip = 1)
+    void validateMoney_fail(int input, String errorTitle) {
         ErrorMessage errorMessage = ErrorMessage.valueOf(errorTitle);
 
         Assertions.assertThatThrownBy(() -> validator.validateBuyingAmount(input))

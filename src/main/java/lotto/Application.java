@@ -1,8 +1,8 @@
 package lotto;
 
 import lotto.ui.BonusNumberEnsurer;
-import lotto.ui.BuyingAmountEnsurer;
 import lotto.ui.Input;
+import lotto.ui.MoneyEnsurer;
 import lotto.ui.WinningNumberEnsurer;
 import lotto.util.Converter;
 import lotto.util.Validator;
@@ -14,11 +14,11 @@ public class Application {
         Validator validator = new Validator();
 
         BonusNumberEnsurer bonusNumberEnsurer = new BonusNumberEnsurer(converter, validator);
-        BuyingAmountEnsurer buyingAmountEnsurer = new BuyingAmountEnsurer(converter, validator);
+        MoneyEnsurer moneyEnsurer = new MoneyEnsurer(converter, validator);
         WinningNumberEnsurer winningNumberEnsurer = new WinningNumberEnsurer(converter, validator);
 
-        Input input = new Input(buyingAmountEnsurer, winningNumberEnsurer, bonusNumberEnsurer);
+        Input input = new Input(moneyEnsurer, winningNumberEnsurer, bonusNumberEnsurer);
 
-        input.inputBuyingAmount();
+        input.inputMoney();
     }
 }

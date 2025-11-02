@@ -5,12 +5,12 @@ import lotto.exception.ErrorMessage;
 import lotto.util.Converter;
 import lotto.util.Validator;
 
-public class BuyingAmountEnsurer extends AbstractInputRetryTemplate<Integer> {
+public class MoneyEnsurer extends AbstractInputRetryTemplate<Integer> {
 
     private final Converter converter;
     private final Validator validator;
 
-    public BuyingAmountEnsurer(Converter converter, Validator validator) {
+    public MoneyEnsurer(Converter converter, Validator validator) {
         this.converter = converter;
         this.validator = validator;
     }
