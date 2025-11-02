@@ -42,7 +42,7 @@ class ValidatorTest {
     }
 
     @ParameterizedTest
-    @MethodSource("basWinningNumbers")
+    @MethodSource("badWinningNumbers")
     void validateWinningNumber_fail(
             List<Integer> winningNumber,
             String errorTitle
@@ -81,7 +81,7 @@ class ValidatorTest {
         );
     }
 
-    static Stream<Arguments> basWinningNumbers() {
+    static Stream<Arguments> badWinningNumbers() {
         return Stream.of(
                 //개수 오류
                 Arguments.of(
