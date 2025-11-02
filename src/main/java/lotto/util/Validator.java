@@ -7,8 +7,8 @@ import lotto.exception.ErrorMessage;
 
 public class Validator {
 
-    private static final int MAXIMUM_BUYING_AMOUNT = 100000;
-    private static final int PRICE_PER_LOTTO = 1000;
+    private static final int MAXIMUM_BUYING_AMOUNT = 100_000;
+    private static final int PRICE_PER_LOTTO = 1_000;
     private static final int MIN_LOTTO_NUMBER = 1;
     private static final int MAX_LOTTO_NUMBER = 45;
     private static final int LOTTO_SIZE = 6;

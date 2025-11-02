@@ -16,7 +16,7 @@ class ValidatorTest {
     private final Validator validator = new Validator();
 
     @ParameterizedTest
-    @ValueSource(ints = {1000, 10000, 100000, 7000, 50000})
+    @ValueSource(ints = {1_000, 10_000, 100_000, 7_000, 50_000})
     void validateMoney_success(int input) {
         assertDoesNotThrow(
                 () -> validator.validateBuyingAmount(input)
