@@ -1,6 +1,148 @@
 # java-lotto-precourse
 
-## 기능(V_0.1.0)
+## 1. 프로젝트 설계 원칙
+
+- **MVC 패턴** 적용으로 가독성과 구조적 안정성 확보하고자 노력하였습니다.
+    - `controller`, `service`, `domain/dto`, `ui` 패키지로 분리하여 **단일 책임 원칙** 준수
+- **템플릿 메서드 패턴**
+    - `AbstractInputRetryTemplate.java`를 통해 입력 유효성 검사 로직의 중복 제거하였습니다
+- **클린 코드 지향**
+    - 매직 넘버를 상수로 추출하여 가독성을 확보하고자 하였습니다.
+    - 객체의 역할을 명확히 정의할려고 노력하였습니다
+
+## 2. 아키텍쳐 및 클래스 다이어그램
+
+### 아키텍쳐
+
+해당 프로젝트는 `MVC` 아키텍쳐를 사용하고 있습니다.
+
+```
+src/main:.
+	└─java
+	    └─lotto
+	        │  Application.java
+	        │  ClassGenerator.java
+	        │
+	        ├─controller
+	        │      LottoController.java
+	        │
+	        ├─domain
+	        │      Lotto.java
+	        │
+	        ├─dto
+	        │      LottoResult.java
+	        │
+	        ├─exception
+	        │      ErrorMessage.java
+	        │
+	        ├─service
+	        │  ├─issuer
+	        │  │      LottoAutomaticIssuer.java
+	        │  │      LottoIssuer.java
+	        │  │      LottoNumberGenerator.java
+	        │  │
+	        │  └─resultcalculator
+	        │          LottoRank.java
+	        │          LottoResultCalculator.java
+	        │          LottoResultCalculatorImpl.java
+	        │
+	        ├─ui
+	        │  ├─input
+	        │  │      AbstractInputRetryTemplate.java
+	        │  │      BonusNumberEnsurer.java
+	        │  │      InputHandler.java
+	        │  │      MoneyEnsurer.java
+	        │  │      WinningNumberEnsurer.java
+	        │  │
+	        │  └─output
+	        │          OutputHandler.java
+	        │          ResultFormatter.java
+	        │
+	        └─util
+	                Converter.java
+	                Validator.java
+```
+
+```
+src/test:.
+	├─java
+	│  └─lotto
+	│      │  ApplicationTest.java
+	│      │  LottoTest.java
+	│      │
+	│      ├─service
+	│      │  ├─issuer
+	│      │  │      LottoAutomaticIssuerTest.java
+	│      │  │      LottoNumberGeneratorTest.java
+	│      │  │
+	│      │  └─resultcalculator
+	│      │          LottoResultCalculatorImplTest.java
+	│      │
+	│      ├─ui
+	│      │  └─input
+	│      │          BonusNumberEnsurerTest.java
+	│      │          MoneyEnsurerTest.java
+	│      │          WinningNumberEnsurerTest.java
+	│      │
+	│      └─util
+	│              ConverterTest.java
+	│              ValidatorTest.java
+	│
+	└─resources
+	    └─util
+	        └─validatorTest
+	                validateMoneyFail.csv
+
+```
+
+**설명**
+
+**Controller**
+
+- `LottoController`: 로또 게임 전체 흐름 제어
+
+**Domain / DTO**
+
+- `Lotto`: 로또 번호 6개 보유
+- `LottoResult`: 로또 당첨 결과 및 수익률 보유
+
+**Exception**
+
+- `ErrorMessage`: 에러 메시지 관리
+
+**Service**
+
+- Issuer
+    - `LottoIssuer`: 로또 발행 인터페이스
+        - `LottoAutomaticIssuer`: 자동 로또 발행 구현체
+    - `LottoNumberGenerator`: 로또 번호 생성
+- Result Calculator
+    - `LottoResultCalculator`: 로또 당첨 결과 계산 인터페이스
+        - `LottoResultCalculatorImpl`: 로또 당첨 결과 계산 구현체
+    - `LottoRank`: 로또 당첨 등수 열거형
+
+**UI**
+
+- Input
+    - `InputHandler`: 사용자 입력 처리
+        - `AbstractInputRetryTemplate`: 입력 재시도 로직 추상 템플릿
+            - `MoneyEnsurer`: 구입 금액 정상 입력 보장
+            - `WinningNumberEnsurer`: 당첨 번호 정상 입력 보장
+            - `BonusNumberEnsurer`: 보너스 번호 정상 입력 보장
+- Output
+    - `OutputHandler`: 결과 출력
+    - `ResultFormatter`: 결과 포맷팅
+
+**Util**
+
+- `Converter`: 데이터 변환
+- `Validator`: 입력값 검증
+
+### 클래스 다이어그램
+
+![img.png](img.png)
+
+## 3. 기능
 
 ### A. 입력
 
