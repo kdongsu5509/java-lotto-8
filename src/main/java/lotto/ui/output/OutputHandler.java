@@ -23,6 +23,4 @@ public class OutputHandler {
         String resultOutputFormat = formatter.toResultOutputFormat(lottoResult);
         System.out.println(resultOutputFormat);
     }
-
-
 }
