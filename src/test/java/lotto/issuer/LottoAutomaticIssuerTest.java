@@ -1,0 +1,25 @@
+package lotto.issuer;
+
+import java.util.List;
+import lotto.Lotto;
+import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+class LottoAutomaticIssuerTest {
+
+    private final int PRICE_PER_LOTTO = 1000;
+
+    @Test
+    void issue_발급되는_로또개수는_제공된_금액_나누기_1000의_몫이다() {
+        //given
+        int testMoney = 10000;
+        LottoIssuer issuer = new LottoAutomaticIssuer();
+        int expected = testMoney / PRICE_PER_LOTTO;
+
+        //when
+        List<Lotto> issuedLottos = issuer.issue(testMoney);
+
+        //then
+        Assertions.assertThat(issuedLottos).hasSize(expected);
+    }
+}
