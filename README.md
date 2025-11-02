@@ -17,6 +17,7 @@
         - 숫자 범위가 1 ~ 45 를 벗어남.
         - 공백 혹은 빈 문자열을 입력함.
         - 입력된 숫자가 6개가 아님
+        - 각 숫자가 유일성을 지니지 않음(중복된 숫자가 존재)
 3. 보너스 번호를 입력 받는다.
     - 발생 가능한 예외
         - 양의 정수를 입력하지 않음.(문자, 음수, 소수 형태)
@@ -88,8 +89,8 @@
 
 ### E. 예외 처리
 
-1. 사용자가 잘못된 값을 입력할 경우 `IllegalArgumentException`을 발생시킨다.
-    - `Exception`이 아닌 `IllegalArgumentException`, `IllegalStateException` 등과 같은 명확한 유형을 처리한다.
+1. 사용자가 잘못된 값을 입력할 경우`IllegalArgumentException`을 발생시킨다.
+    - `Exception`이 아닌`IllegalArgumentException`,`IllegalStateException`등과 같은 명확한 유형을 처리한다.
 2. "[ERROR]"로 시작하는 에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다.
 
     ```
