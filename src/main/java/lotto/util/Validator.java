@@ -26,6 +26,8 @@ public class Validator {
             checkIsPositive(i);
             validateLottoNumberRange(i);
         }
+
+        checkUniqunessOfWinningNumber(winningNumber);
     }
 
     public void validateBonusNumber(int bonusNumber, List<Integer> winningNumber) {
@@ -60,6 +62,14 @@ public class Validator {
     private void validateLottoNumberRange(int number) {
         if (number < MIN_LOTTO_NUMBER || number > MAX_LOTTO_NUMBER) {
             throw new IllegalArgumentException(ErrorMessage.LOTTO_NUMBER_RANGE_ERROR.toString());
+        }
+    }
+
+    private void checkUniqunessOfWinningNumber(List<Integer> winningNumber) {
+        Set<Integer> winningNumberSet = new HashSet<>(winningNumber);
+
+        if (winningNumberSet.size() != LOTTO_SIZE) {
+            throw new IllegalArgumentException(ErrorMessage.NUMBER_UNIQUENESS_ERROR.toString());
         }
     }
 
