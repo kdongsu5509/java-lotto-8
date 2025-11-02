@@ -27,11 +27,12 @@ public class Validator {
             validateLottoNumberRange(i);
         }
 
-        checkUniqunessOfWinningNumber(winningNumber);
+        checkUniquenessOfWinningNumber(winningNumber);
     }
 
     public void validateBonusNumber(int bonusNumber, List<Integer> winningNumber) {
         checkIsPositive(bonusNumber);
+        validateLottoNumberRange(bonusNumber);
         checkUniquenessOfBonusNumber(bonusNumber, winningNumber);
     }
 
@@ -65,7 +66,7 @@ public class Validator {
         }
     }
 
-    private void checkUniqunessOfWinningNumber(List<Integer> winningNumber) {
+    private void checkUniquenessOfWinningNumber(List<Integer> winningNumber) {
         Set<Integer> winningNumberSet = new HashSet<>(winningNumber);
 
         if (winningNumberSet.size() != LOTTO_SIZE) {
