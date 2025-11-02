@@ -19,14 +19,15 @@ public class WinningNumberEnsurer extends AbstractInputRetryTemplate<List<Intege
     @Override
     protected List<Integer> doExecute(String userInput) throws IllegalArgumentException {
         List<Integer> winningNumber = new ArrayList<>();
-        
+
         if (userInput.isBlank()) {
             throw new IllegalArgumentException(ErrorMessage.EMPTY_ERROR.toString());
         }
 
         String[] split = userInput.split(",");
         for (String s : split) {
-            winningNumber.add(converter.convertToInteger(s));
+            int convertedInputElement = converter.convertToInteger(s.trim());
+            winningNumber.add(convertedInputElement);
         }
 
         validator.validateWinningNumber(winningNumber);
