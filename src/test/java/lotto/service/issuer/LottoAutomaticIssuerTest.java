@@ -1,9 +1,9 @@
-package lotto.issuer;
+package lotto.service.issuer;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import java.util.List;
-import lotto.Lotto;
+import lotto.domain.Lotto;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 

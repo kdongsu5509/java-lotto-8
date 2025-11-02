@@ -1,7 +1,7 @@
-package lotto.issuer;
+package lotto.service.issuer;
 
 import java.util.List;
-import lotto.Lotto;
+import lotto.domain.Lotto;
 
 public interface LottoIssuer {
     List<Lotto> issue(int money);

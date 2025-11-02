@@ -1,10 +1,10 @@
-package lotto.resultcalculator;
+package lotto.service.resultcalculator;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import lotto.Lotto;
-import lotto.LottoResult;
+import lotto.domain.Lotto;
+import lotto.dto.LottoResult;
 
 public class LottoResultCalculatorImpl implements LottoResultCalculator {
 
@@ -19,9 +19,7 @@ public class LottoResultCalculatorImpl implements LottoResultCalculator {
             rankingCounts.put(rank, rankingCounts.get(rank) + 1);
         }
 
-        int totalPurchaseAmount = purchasedLottos.size() * PRICE_PER_LOTTO;
-        double totalPrize = calculateTotalPrize(rankingCounts);
-        double rateOfReturn = calculateRateOfReturn(totalPrize, totalPurchaseAmount);
+        double rateOfReturn = calculateProfitPercentage(purchasedLottos, rankingCounts);
 
         return new LottoResult(rankingCounts, rateOfReturn);
     }
@@ -43,6 +41,12 @@ public class LottoResultCalculatorImpl implements LottoResultCalculator {
         return LottoRank.findByMatches(matchCount, matchBonus);
     }
 
+    private double calculateProfitPercentage(List<Lotto> purchasedLottos, Map<LottoRank, Integer> rankingCounts) {
+        int totalPurchaseAmount = purchasedLottos.size() * PRICE_PER_LOTTO;
+        double totalPrize = calculateTotalPrize(rankingCounts);
+        return calculateRatioProfitOfSpentMoney(totalPrize, totalPurchaseAmount);
+    }
+
     private double calculateTotalPrize(Map<LottoRank, Integer> rankingCounts) {
         double totalPrize = 0;
 
@@ -55,7 +59,7 @@ public class LottoResultCalculatorImpl implements LottoResultCalculator {
         return totalPrize;
     }
 
-    private double calculateRateOfReturn(double totalPrize, int totalPurchaseAmount) {
+    private double calculateRatioProfitOfSpentMoney(double totalPrize, int totalPurchaseAmount) {
         if (totalPurchaseAmount == 0) {
             return 0.0;
         }

@@ -1,4 +1,4 @@
-package lotto.issuer;
+package lotto.service.issuer;
 
 import java.util.HashSet;
 import java.util.List;

@@ -1,8 +1,8 @@
-package lotto.resultcalculator;
+package lotto.service.resultcalculator;
 
 import java.util.List;
-import lotto.Lotto;
-import lotto.LottoResult;
+import lotto.domain.Lotto;
+import lotto.dto.LottoResult;
 
 public interface LottoResultCalculator {
     LottoResult calculate(List<Lotto> purchasedLottos, List<Integer> winningNumbers, int bonusNumber);

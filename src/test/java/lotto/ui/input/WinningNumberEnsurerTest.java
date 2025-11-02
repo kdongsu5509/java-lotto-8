@@ -1,9 +1,10 @@
-package lotto.ui;
+package lotto.ui.input;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 import lotto.exception.ErrorMessage;
 import lotto.util.Converter;
@@ -25,7 +26,9 @@ class WinningNumberEnsurerTest {
     void WinningNumberEnsurer_executeWithRetry_success() {
         //given
         String userInput = "1, 2, 3, 4, 5, 6";
-        List<Integer> outputs = winningNumberEnsurer.executeWithRetry(userInput);
+        Supplier<String> inputSupplier = () -> userInput;
+
+        List<Integer> outputs = winningNumberEnsurer.executeWithRetry(inputSupplier);
 
         assertEquals(outputs, List.of(1, 2, 3, 4, 5, 6));
     }

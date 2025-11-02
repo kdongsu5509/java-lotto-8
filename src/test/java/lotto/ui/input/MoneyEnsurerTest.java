@@ -1,7 +1,8 @@
-package lotto.ui;
+package lotto.ui.input;
 
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.function.Supplier;
 import lotto.exception.ErrorMessage;
 import lotto.util.Converter;
 import lotto.util.Validator;
@@ -27,7 +28,8 @@ class MoneyEnsurerTest {
     })
     @DisplayName("정상적인 양 입력은 정상적인 숫자로 변환하여 반환한다.")
     void moneyEnsurerTest_executeWithRetry_success(String input, int expected) {
-        Integer output = moneyEnsurer.executeWithRetry(input);
+        Supplier<String> inputSupplier = () -> input;
+        Integer output = moneyEnsurer.executeWithRetry(inputSupplier);
         Assertions.assertEquals(expected, output);
     }
 

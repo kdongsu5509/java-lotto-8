@@ -1,10 +1,10 @@
-package lotto.resultcalculator;
+package lotto.service.resultcalculator;
 
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
-import lotto.Lotto;
-import lotto.LottoResult;
+import lotto.domain.Lotto;
+import lotto.dto.LottoResult;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;

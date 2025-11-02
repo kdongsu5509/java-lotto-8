@@ -1,7 +1,7 @@
-package lotto;
+package lotto.dto;
 
 import java.util.Map;
-import lotto.resultcalculator.LottoRank;
+import lotto.service.resultcalculator.LottoRank;
 
 public record LottoResult(
         Map<LottoRank, Integer> rankingCounts,

@@ -1,4 +1,4 @@
-package lotto.issuer;
+package lotto.service.issuer;
 
 import static camp.nextstep.edu.missionutils.Randoms.pickUniqueNumbersInRange;
 

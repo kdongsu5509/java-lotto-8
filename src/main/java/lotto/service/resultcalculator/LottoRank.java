@@ -1,4 +1,4 @@
-package lotto.resultcalculator;
+package lotto.service.resultcalculator;
 
 public enum LottoRank {
     FIRST(6, 2_000_000_000, false),    // 6개 일치
@@ -47,7 +47,7 @@ public enum LottoRank {
             return FIFTH;
         }
 
-        return MISS; // 기본적으로 낙첨 반환
+        return MISS;
     }
 
     private static LottoRank findRankWhenMatchCountFive(boolean matchBonus) {

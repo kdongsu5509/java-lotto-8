@@ -1,8 +1,9 @@
-package lotto.ui;
+package lotto.ui.input;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 import lotto.exception.ErrorMessage;
 import lotto.util.Converter;
@@ -25,11 +26,11 @@ class BonusNumberEnsurerTest {
     void BonusNumberEnsurerTest_executeWithRetry_success() {
         //given
         List<Integer> testWinningNumbers = List.of(1, 2, 3, 4, 5, 6);
-        String mockInput = "7";
+        Supplier<String> inputSupplier = () -> "7";
         int expectedResult = 7;
 
         //when
-        Integer ouput = bonusNumberEnsurer.executeWithRetry(mockInput, testWinningNumbers);
+        Integer ouput = bonusNumberEnsurer.executeWithRetry(inputSupplier, testWinningNumbers);
 
         //then
         Assertions.assertEquals(expectedResult, ouput);

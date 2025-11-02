@@ -1,22 +1,26 @@
-package lotto.ui;
+package lotto.ui.input;
 
 import java.util.List;
+import java.util.function.Supplier;
 
 public abstract class AbstractInputRetryTemplate<T> {
 
-    public final T executeWithRetry(String userInput) {
+    public final T executeWithRetry(Supplier<String> inputSupplier) {
         while (true) {
             try {
+                String userInput = inputSupplier.get();
                 return doExecute(userInput);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
+
             }
         }
     }
 
-    public final T executeWithRetry(String userInput, List<Integer> numbers) {
+    public final T executeWithRetry(Supplier<String> inputSupplier, List<Integer> numbers) {
         while (true) {
             try {
+                String userInput = inputSupplier.get();
                 return doExecute(userInput, numbers);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
